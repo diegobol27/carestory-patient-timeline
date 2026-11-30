@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { signInGoogle } from "@/lib/google-auth";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -68,15 +69,14 @@ function AuthPage() {
   }
 
   async function google() {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + "/auth",
-      },
-    });
-
-    if (error) {
-      toast.error("No fue posible ingresar con Google");
+    setLoading(true);
+    try {
+      const user = await signInGoogle();
+      if (user) await navigate({ to: "/pacientes" });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "No fue posible ingresar con Google");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -107,7 +107,7 @@ function AuthPage() {
           </Button>
         </form>
         <div className="my-4 text-center text-xs text-muted-foreground">o</div>
-        <Button variant="outline" className="w-full" onClick={google}>
+        <Button variant="outline" className="w-full" onClick={google} disabled={loading}>
           Continuar con Google
         </Button>
         <button

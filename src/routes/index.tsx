@@ -49,8 +49,11 @@ function Index() {
           </div>
         ))}
       </section>
-      <footer className="bg-brand py-4 text-center text-xs text-primary-foreground">
-        Información sujeta a reserva — Ley 23 de 1981, Resolución 1995 de 1999, Ley 1581 de 2012 y Ley 2015 de 2020.
+      <footer className="bg-brand px-4 py-4 text-center text-xs text-primary-foreground">
+        <p>Información sujeta a reserva — Ley 23 de 1981, Resolución 1995 de 1999, Ley 1581 de 2012 y Ley 2015 de 2020.</p>
+        <a href="/politica-tratamiento-datos.html" className="mt-3 inline-block underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+          Política de tratamiento de datos personales
+        </a>
       </footer>
     </div>
   );
